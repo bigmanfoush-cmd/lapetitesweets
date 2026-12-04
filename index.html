@@ -136,19 +136,34 @@ p{margin:0 0 1em}
 .st h3{font-size:23px;margin-bottom:4px}
 .st p{margin:0;color:rgba(255,255,255,.9)}
 
-/* flavors */
-.fl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 32px;align-items:end;margin-bottom:32px}
-.plates{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin-bottom:48px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.plates::-webkit-scrollbar{display:none}
-.plates figure{flex:0 0 clamp(250px,30vw,380px);margin:0;scroll-snap-align:start}
-.plates img{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%}
-.plates figcaption{font-size:14px;color:var(--soft);margin-top:8px}
-.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
-.lib h3{font-size:26px;color:var(--c);padding-bottom:10px;border-bottom:2px solid var(--c);margin-bottom:4px}
-.lib dl{margin:0}
-.lib dt{font-weight:700;margin-top:12px;line-height:1.3}
-.lib dd{margin:2px 0 0;color:var(--soft);font-size:15px;line-height:1.5}
-
+/* menu now vs past */
+.now{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:700;font-size:14px;color:#1d7a43;background:#e4f6ea;padding:6px 12px;border-radius:99px}
+.now i{width:8px;height:8px;border-radius:50%;background:#22a055;box-shadow:0 0 0 0 rgba(34,160,85,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,160,85,0)}100%{box-shadow:0 0 0 0 rgba(34,160,85,0)}}
+.past{background:#f7f3f5}
+.past-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:end;margin-bottom:32px}
+.past-head .lead{margin:0}
+.was{display:inline-block;margin:0 0 10px;font-weight:700;font-size:14px;color:var(--soft);background:#ebe4e8;padding:6px 12px;border-radius:99px}
+.pms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pm{background:#fff;border:1px solid #ece3e7;border-radius:20px;padding:18px 18px 16px;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 14px;align-content:start}
+.pms:not(.all) .pm:nth-child(n+7){display:none}
+.pm-d{font-family:var(--disp);font-weight:900;font-size:22px;line-height:1.15}
+.pm-l{font-size:14px;color:var(--soft);margin:2px 0 0}
+.pm-b{grid-column:2;border:0;padding:0;background:none;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #ece3e7;align-self:start}
+.pm-b img{width:64px;height:92px;object-fit:cover}
+.pm-c{grid-column:1/-1;margin-top:12px}
+.pm-c h3{font-family:var(--body);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:0 0 3px}
+.pm-c p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.pm-c mark{background:var(--blush);color:var(--pink2);font-weight:700;border-radius:6px;padding:0 4px}
+.back{margin:-12px 0 20px;font-size:15px;color:var(--soft)}
+.back mark{background:var(--blush);color:var(--pink2);font-weight:700;border-radius:6px;padding:0 4px}
+.more{margin:24px auto 0;display:flex;color:var(--ink)}
+.more[hidden]{display:none}
+.board{border:0;padding:0;border-radius:20px;max-width:min(92vw,520px);max-height:92vh;overflow:auto;background:#fff}
+.board::backdrop{background:rgba(30,10,25,.7)}
+.board img{width:100%;height:auto}
+.board p{margin:0;padding:12px 16px;font-size:14px;color:var(--soft)}
+.board .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:28px;line-height:1;z-index:1;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 /* clips */
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);padding:0 max(5vw,18px) clamp(56px,9vw,128px)}
 .clips div{border-radius:22px;overflow:hidden;aspect-ratio:9/14}
@@ -198,8 +213,8 @@ footer nav a{padding:10px 0}
 
 @media(max-width:900px){
  .links{display:none}.nav .btn{margin-left:auto}
- .menuwrap,.cart .in,.visit .in,.fl-head{grid-template-columns:minmax(0,1fr)}
- .lib{grid-template-columns:minmax(0,1fr)}
+ .menuwrap,.cart .in,.visit .in,.past-head{grid-template-columns:minmax(0,1fr)}
+ .pms{grid-template-columns:repeat(2,minmax(0,1fr))}
  .phone{max-height:none;max-width:340px;width:100%}
 }
 @media(max-width:700px){
@@ -218,12 +233,14 @@ footer nav a{padding:10px 0}
  .track::-webkit-scrollbar{display:none}
  .track figure{height:min(62vh,440px);max-width:78vw;scroll-snap-align:center}
  .facts{grid-template-columns:minmax(0,1fr)}
+ .pms{grid-template-columns:minmax(0,1fr)}
+ .pms:not(.all) .pm:nth-child(n+4){display:none}
  .visit .btns .btn{flex:1 1 100%}
  .visit .phone{max-width:260px}
  .send .row{grid-template-columns:minmax(0,1fr)}
  footer{padding-bottom:calc(110px + var(--sb))}
  .tabs{display:block;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sb));z-index:60}
- .tabs nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(255,253,251,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 12px 34px -12px rgba(90,20,50,.35),0 0 0 1px var(--line);padding:6px}
+ .tabs nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,253,251,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 12px 34px -12px rgba(90,20,50,.35),0 0 0 1px var(--line);padding:6px}
  .tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0;min-height:52px;text-decoration:none;font-size:12px;font-weight:700;color:var(--soft);border-radius:16px}
  .tabs a svg{width:22px;height:22px}
  .tabs a.go{background:var(--pink);color:#fff}
@@ -238,7 +255,7 @@ footer nav a{padding:10px 0}
 <body>
 <header class="nav" id="nav">
  <a class="mark" href="#top" aria-label="La Petite Sweets home"><span class="script">La Petite</span><b>SWEETS</b></a>
- <nav class="links" aria-label="Sections"><a href="#menu">This week</a><a href="#cart">The cart</a><a href="#flavors">Flavors</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a></nav>
+ <nav class="links" aria-label="Sections"><a href="#menu">Menu now</a><a href="#past">Past menus</a><a href="#cart">The cart</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a></nav>
  <a class="btn" href="#menu">Preorder</a>
 </header>
 
@@ -255,7 +272,7 @@ footer nav a{padding:10px 0}
   <div class="cap" id="cap">
    <h2>Fresh flavors every weekend.</h2>
    <p>Saturday and Sunday, 10am to 5pm on SW 131st Ave, rain or shine. Preorder this week's menu and it's waiting for you.</p>
-   <a class="btn" href="#menu">See this week's menu</a>
+   <a class="btn" href="#menu">See what's on the menu</a>
   </div>
   <div class="cue" id="cue">Scroll for sweets <span class="heart">&#9829;</span></div>
  </div>
@@ -266,7 +283,8 @@ footer nav a{padding:10px 0}
 <section class="band" id="menu">
  <div class="in menuwrap">
   <div class="menuhead">
-   <h2 class="rv">This week's menu</h2>
+   <p class="now"><i></i>Available now</p>
+   <h2 class="rv">On the menu now</h2>
    <div class="chips"><span class="chip p" id="wk-label"></span><span class="chip" id="wk-note"></span></div>
    <p class="lead">Katie bakes a brand new lineup every week. Tap + on anything you want and send it as a preorder. She'll confirm and have it ready for you at the cart.</p>
    <ol class="how">
@@ -303,6 +321,23 @@ footer nav a{padding:10px 0}
  </div>
 </section>
 
+<section class="band past" id="past">
+ <div class="in">
+  <div class="past-head">
+   <div>
+    <p class="was">Not available now</p>
+    <h2 class="rv">Past menus</h2>
+   </div>
+   <p class="lead rv">What Katie baked on earlier weekends. These are sold out, but favorites come back, so it's a good look at what to expect.</p>
+  </div>
+  <p class="back" id="back" hidden>Flavors <mark>highlighted in pink</mark> are back on the menu this weekend.</p>
+  <div class="pms" id="pms"></div>
+  <button type="button" class="btn ghost more" id="more"></button>
+ </div>
+</section>
+
+<dialog class="board" id="board" aria-label="Menu board"><form method="dialog"><button class="x" aria-label="Close">&times;</button></form><img id="board-img" alt=""><p id="board-cap"></p></dialog>
+
 <section class="band cart" id="cart">
  <div class="in">
   <div class="phone wipe"><video src="v/lid.mp4" poster="v/lid.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
@@ -315,17 +350,6 @@ footer nav a{padding:10px 0}
     <div class="st rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></i><div><h3>Pay and enjoy</h3><p>Self-serve, honor system: Cash App, Venmo, or cash in the cash box.</p></div></div>
    </div>
   </div>
- </div>
-</section>
-
-<section class="band" id="flavors">
- <div class="in">
-  <div class="fl-head">
-   <h2 class="rv">New flavors every single week</h2>
-   <p class="lead rv" style="margin:0">Here are some that sold out on past weekends. Favorites come back, so follow along to catch yours.</p>
-  </div>
-  <div class="plates" id="plates" tabindex="0" aria-label="Past weekend lineups"></div>
-  <div class="lib" id="lib"></div>
  </div>
 </section>
 
@@ -382,6 +406,7 @@ footer nav a{padding:10px 0}
 <div class="tabs" id="tabs">
  <nav aria-label="Quick links">
   <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Menu</a>
+  <a href="#past"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Past</a>
   <a href="#menu" class="go" data-to="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Preorder</a>
   <a href="#cakes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20v-7h14v7M7 13V9h10v4M12 9V5"/></svg>Cakes</a>
   <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Visit</a>
@@ -401,6 +426,7 @@ footer nav a{padding:10px 0}
   {t:'Cake cups',p:4,c:'var(--pink)',i:[['Chocolate Peppermint','with white chocolate buttercream'],['Egg Nog','with egg nog buttercream'],['Gingerbread','with spiced almond buttercream'],['Red Velvet','with cream cheese buttercream']]},
   {t:'Cake pops',p:3,c:'var(--teal)',i:[['Little Debbie Christmas Tree','']]},
   {t:'Cookies',p:2,c:'var(--plum)',i:[['Christmas Monster Cookies',''],['Grinch Cookies','']]}]};/*WEEK-END*/
+/*PAST-START*/const PAST=[{"id":"7710344720546925837","sat":"2026-11-21","label":"","img":"img/menus/7710344720546925837.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Cookies & Cream",""],["Lemon Cream Cheese",""],["Butterfinger",""],["White Chocolate Raspberry",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Apple Cider Caramel",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Sugar Cookie",""],["White Chocolate Coconut",""]]}]},{"id":"7706726304514706701","sat":"2026-11-14","label":"","img":"img/menus/7706726304514706701.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Peanut Butter Cake","with chocolate buttercream"],["Vanilla Bean Cake","with vanilla bean buttercream"],["Carrot Cake","with cream cheese buttercream"],["Maple Cinnamon Cake","with maple cinnamon buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Biscoff",""],["Honey Bun",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Brown Butter Chocolate Chip",""],["Oatmeal Cranberry White Chocolate",""]]}]},{"id":"7705081269608090894","sat":"2026-11-07","label":"","img":"img/menus/7705081269608090894.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Banana","with cream cheese frosting"],["Spiced Pumpkin","with biscoff buttercream"],["Yellow Cake","with whipped chocolate ganache"],["S'mores Cake","with graham cracker buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Lemon Cheesecake",""],["Cookie Dough",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Churro Cookie",""],["Monster Cookie",""]]}]},{"id":"7702189912132455693","sat":"2026-10-31","label":"Halloween menu","img":"img/menus/7702189912132455693.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Mummy Chocolate Cake","with vanilla buttercream"],["Halloween Dot Cakes","vanilla cake with vanilla buttercream"],["Bloody Red Velvet","red velvet cake with cream cheese frosting"],["Mint Monster","mint chocolate cake with mint cream buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Halloween Critter Cookies",""],["S'mores","stuffed with homemade marshmallow fluff"]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Pumpkin Cream Cheese",""],["Snickerdoodles",""]]}]},{"id":"7699901220458220830","sat":"2026-10-24","label":"","img":"img/menus/7699901220458220830.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Cookies & Cream","with oreo cream buttercream"],["Banana Cake","with cream cheese frosting"],["Pumpkin Spice Latte","with white chocolate mocha buttercream"],["Chocolate Fudge","with a fudge frosting"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Butterbeer",""],["Snickers",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Halloween Sugar",""],["Chocolate Chip",""]]}]},{"id":"7697393384574569759","sat":"2026-10-17","label":"","img":"img/menus/7697393384574569759.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Spice Cake","with cream cheese buttercream"],["Mocha Cake","with espresso buttercream"],["Sweet Potato Cake","with pecan pie filling & brown butter maple buttercream"],["Vanilla Dot Cake","with vanilla buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Vanilla Mummies",""],["German Chocolate",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Monster",""],["Pumpkin Cream Cheese",""]]}]},{"id":"7694503617428016397","sat":"2026-10-10","label":"Fall menu","img":"img/menus/7694503617428016397.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Cinnamon Roll",""],["Halloween Funfetti",""],["Biscoff",""],["Dirt Cake",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Pumpkin Cheesecake",""],["Cinnamon Toast Crunch",""],["Nutella Hazelnut",""],["Butter Pecan",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Spiced Chai Sugar Cookie",""],["White Chocolate Coconut",""]]}]},{"id":"7691739522522025230","sat":"2026-10-03","label":"Fall menu","img":"img/menus/7691739522522025230.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Pumpkin",""],["Spiced Vanilla Chai",""],["Chocolate Caramel Pecan",""],["Butterfinger",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Cosmic Brownie",""],["Maple Doughnut",""],["Caramel Apple Cider",""],["Halloween Funfetti",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip",""],["Snickerdoodle",""],["Oatmeal Raisin",""]]}]},{"id":"7681382803010768141","sat":"2026-09-05","label":"","img":"img/menus/7681382803010768141.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Chocolate Hazelnut",""],["Cookies & Cream",""],["Tom Cruise Coconut",""],["Yellow Cake With Chocolate Ganache",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Birthday Confetti Crunch",""],["Heath Toffee Crunch",""],["Lemon Cheesecake",""],["Snickers",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip",""],["Pink Sugar Cookie",""],["White Chocolate Coconut",""]]}]},{"id":"7676646127336312077","sat":"2026-08-22","label":"","img":"img/menus/7676646127336312077.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Banana",""],["Red Velvet",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["French Vanilla",""],["Reese's Peanut Butter Cup",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Snickerdoodle",""],["White Chocolate Coconut",""]]}]},{"id":"7670947991158557965","sat":"2026-08-08","label":"","img":"img/menus/7670947991158557965.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Biscoff",""],["Rocky Road",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Orange Creamsicle",""],["Cookies & Cream",""],["Birthday Cake",""],["Chocolate Covered Strawberry",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Lemon Sugar Cookie",""]]}]},{"id":"7668711463644630286","sat":"2026-08-01","label":"","img":"img/menus/7668711463644630286.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Vanilla Funfetti",""],["Matilda's Fudge Chocolate Cake",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Snickers",""],["Fruity Pebbles",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip",""],["Snickerdoodle",""]]}]},{"id":"7663879409715219726","sat":"2026-07-18","label":"","img":"img/menus/7663879409715219726.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Dot Cake",""],["Chocolate Truffle",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Birthday Cake",""],["Cosmic Brownie",""],["Strawberry Shortcake",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip Cookie",""]]}]}];/*PAST-END*/
 const EMAIL='lapetitesweetspdx@hotmail.com',IG='https://ig.me/m/lapetitesweetspdx';
 
 const $=id=>document.getElementById(id);
@@ -450,14 +476,23 @@ document.querySelectorAll('[data-copy]').forEach(el=>el.addEventListener('click'
 /* in-page links scroll smoothly without relying on the URL hash */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.dataset.to||a.getAttribute('href').slice(1);const t=id==='top'?document.body:$(id);if(!t)return;e.preventDefault();const r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(id==='top')scrollTo({top:0,behavior:r?'auto':'smooth'});else t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'})});
 
-const lib=[
- {t:'Cake cups',c:'var(--pink)',i:[['Biscoff','Biscoff cake with Biscoff buttercream'],['Rocky Road','Fudge chocolate cake, homemade marshmallow fluff, chocolate buttercream, roasted almonds'],['Banana','Banana cake with cream cheese frosting. It sold out its first weekend'],['Chocolate Caramel Pecan','Caramel buttercream rolled in pecans, ganache and caramel drizzle'],['Cookies & Cream','Oreo cake on an Oreo crust with Oreo buttercream'],['Dirt Cake','Chocolate cake, pudding filling, Oreo crust and crumble']]},
- {t:'Cake pops',c:'var(--teal)',i:[['Cosmic Brownie','Chocolate cake dough with Cosmic Brownies in milk chocolate'],['Snickers','Chocolate cake, caramel filling, crushed peanuts'],['Orange Creamsicle','Orange cake in Ghirardelli vanilla coating'],['Maple Glaze Doughnut','Maple cake dough with glazed doughnuts'],['Lemon Cheesecake','Lemon cake with cream cheese chips'],['Cinnamon Toast Crunch','Cinnamon sugar cake rolled in the cereal']]},
- {t:'Cookies',c:'var(--plum)',i:[['White Chocolate Coconut','The one that sells out every time'],['Chocolate Chip','Semi-sweet chips with Heath toffee bits'],['Snickerdoodle','Cinnamon sugar goodness'],['Pink Sugar Cookie','Topped with pink buttercream'],['Spiced Chai Sugar','Topped with chai vanilla buttercream'],['Lemon Sugar','Bright, soft and lemony']]}];
-$('lib').innerHTML=lib.map(g=>`<div class="rv" style="--c:${g.c}"><h3>${esc(g.t)}</h3><dl>${g.i.map(([n,d])=>`<dt>${esc(n)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div>`).join('');
-const plates=[['plate-big','Cookies & cream, chocolate hazelnut and pink sugar weekend'],['plate-fall','Fall lineup: pumpkin, spiced vanilla chai, Butterfinger'],['plate-cream','Lemon cream cheese, white chocolate raspberry, sugar cookies'],['plate-summer','Cherry chip, mint chocolate and lemon cheesecake']];
-$('plates').innerHTML=plates.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
-const flat=[...WEEK.cats.flatMap(c=>c.i.map(x=>x[0])),...lib.flatMap(g=>g.i.map(x=>x[0]))];
+const flat=WEEK.cats.flatMap(c=>c.i.map(x=>x[0]));
+/* past menus: dated, newest first; flavors that are back this week are highlighted */
+const COL={cup:'var(--pink)',pop:'var(--teal)',cookie:'var(--plum)'};
+const norm=s=>s.toLowerCase().replace(/cookies?$/,'').replace(/[^a-z]/g,'');
+const nowSet=new Set(WEEK.cats.flatMap(c=>c.i.map(x=>norm(x[0]))));
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const range=s=>{const a=pd(s),b=new Date(a);b.setDate(a.getDate()+1);const y=a.getFullYear()!==now.getFullYear()?`, ${a.getFullYear()}`:'';return a.getMonth()===b.getMonth()?`${md(a)}–${b.getDate()}${y}`:`${md(a)} – ${md(b)}${y}`};
+const shown=PAST.filter(w=>w.sat<ymd(sat));
+$('pms').innerHTML=shown.map((w,wi)=>`<article class="pm"><div><div class="pm-d">${range(w.sat)}</div><p class="pm-l">${esc(w.label||'Weekend menu')}</p></div><button type="button" class="pm-b" data-w="${wi}" aria-label="See the menu board from ${esc(range(w.sat))}"><img src="${esc(w.img)}" alt="" loading="lazy"></button>${w.cats.map(c=>`<div class="pm-c" style="--c:${COL[c.k]||'var(--ink)'}"><h3>${esc(c.t)} · $${c.p}</h3><p>${c.i.map(x=>nowSet.has(norm(x[0]))?`<mark title="On the menu again this weekend">${esc(x[0])}</mark>`:esc(x[0])).join(', ')}</p></div>`).join('')}</article>`).join('');
+$('back').hidden=!$('pms').querySelector('mark');
+const more=$('more'),pms=$('pms');
+const setMore=()=>{const lim=innerWidth<=700?3:6;more.hidden=shown.length<=lim;more.textContent=pms.classList.contains('all')?'Show fewer':`Show all ${shown.length} past menus`};
+more.addEventListener('click',()=>{pms.classList.toggle('all');setMore();if(!pms.classList.contains('all'))$('past').scrollIntoView({block:'start'})});
+setMore();addEventListener('resize',setMore);
+const dlg=$('board');
+pms.addEventListener('click',e=>{const b=e.target.closest('.pm-b');if(!b)return;const w=shown[b.dataset.w];$('board-img').src=w.img;$('board-img').alt=`Menu board from ${range(w.sat)}`;$('board-cap').textContent=`Katie's menu board, weekend of ${range(w.sat)}. No longer available.`;dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const row=flat.map(n=>`<span>${esc(n)}</span>`).join('');$('tick').innerHTML=row+row;
 
 const ids=[0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24];
@@ -501,8 +536,6 @@ size();render();
 
 const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
 document.querySelectorAll('video').forEach(v=>{v.muted=true;vio.observe(v)});
-const pl=$('plates');
-pl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pl.scrollBy({left:(e.key==='ArrowRight'?1:-1)*pl.clientWidth*.8,behavior:'smooth'})}});
 }
 </script>
 </body>
