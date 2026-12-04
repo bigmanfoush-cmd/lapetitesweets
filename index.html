@@ -111,6 +111,35 @@ p{margin:0 0 1em}
 .item.has .step{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
 .slip-foot{margin-top:10px;padding-top:16px;border-top:2px dashed var(--line);font-size:14px;color:var(--soft)}
 
+/* cart */
+.cnt{display:inline-grid;place-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#fff;color:var(--pink2);font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cnt[hidden]{display:none}
+.cnt.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.navcart svg,.cartcta svg{width:20px;height:20px}
+.cartcta{width:100%;margin-top:16px;min-height:56px;font-size:17px}
+.cartbox{margin:0 0 0 auto;width:min(460px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px -20px rgba(60,10,35,.35);overflow:hidden}
+.cartbox[open]{display:flex;flex-direction:column;animation:slidein .32s cubic-bezier(.2,.8,.2,1)}
+.cartbox::backdrop{background:rgba(30,10,25,.45);backdrop-filter:blur(2px)}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}}
+.cb-top{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.cb-top h2{font-size:28px}
+.cb-top span{color:var(--soft);font-size:15px;margin-right:auto}
+.cartbox .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--pink2);font-size:28px;line-height:1}
+.cb-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(24px + var(--sb))}
+.cartbox .order{margin:0;padding:0;background:none;border-radius:0}
+.cartbox .lines{margin:6px 0 4px}
+.cartbox .lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cartbox .lines li b{display:block;font-size:16px;line-height:1.3}
+.cartbox .lines li small{display:block;color:var(--soft);font-size:13px}
+.cartbox .lines .lt{grid-column:2;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.cartbox .lines .tot{display:flex;justify-content:space-between;border:0;font-size:19px;font-weight:700;padding-top:14px}
+.cartbox .step{grid-row:span 2}
+.cartbox .step button{width:40px;height:40px}
+.empty{text-align:center;padding:40px 0 10px}
+.empty p{color:var(--soft);margin-bottom:14px}
+#checkout{border-top:0}
+#checkout[hidden]{display:none}
 /* order panel */
 .order{margin-top:22px;padding:clamp(18px,3vw,28px);border-radius:24px;background:var(--blush)}
 .order h3{font-size:26px;margin-bottom:4px}
@@ -247,19 +276,21 @@ footer nav a{padding:10px 0}
  .visit .btns .btn{flex:1 1 100%}
  .visit .phone{max-width:260px}
  .send .row{grid-template-columns:minmax(0,1fr)}
+ .cartbox{margin:auto 0 0;width:100vw;height:94dvh;border-radius:24px 24px 0 0;box-shadow:0 -20px 60px -20px rgba(60,10,35,.35)}
+ @keyframes slidein{from{transform:translateY(60px);opacity:0}}
  footer{padding-bottom:calc(110px + var(--sb))}
  .tabs{display:block;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sb));z-index:60}
  .tabs nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,253,251,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 12px 34px -12px rgba(90,20,50,.35),0 0 0 1px var(--line);padding:6px}
- .tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0;min-height:52px;text-decoration:none;font-size:12px;font-weight:700;color:var(--soft);border-radius:16px}
- .tabs a svg{width:22px;height:22px}
- .tabs a{transition:background .2s,color .2s}
+ .tabs nav>*{border:0;background:none;font-family:inherit;display:grid;justify-items:center;gap:2px;padding:8px 0;min-height:52px;text-decoration:none;font-size:12px;font-weight:700;color:var(--soft);border-radius:16px}
+ .tabs nav svg{width:22px;height:22px}
+ .tabs nav>*{transition:background .2s,color .2s}
  .tabs a.on{color:var(--pink2);background:var(--blush)}
- .tabs a.go{background:var(--pink);color:#fff}
- .tabs a.go.on{background:var(--pink2);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+ .tabs nav>.go{background:var(--pink);color:#fff}
  .where{display:inline-flex;align-items:center;margin-left:auto;padding:5px 12px;border-radius:99px;background:var(--blush);color:var(--pink2);font-weight:700;font-size:13px;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
  .where.on{opacity:1;transform:none}
  .tabs .bag{display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:22px;padding:10px 10px 10px 18px;box-shadow:0 12px 34px -12px rgba(0,0,0,.5);text-decoration:none}
- .tabs.has nav{display:none}.tabs.has .bag{display:flex}
+ .tabs .ic{position:relative;display:block}
+ .tabs .cnt{position:absolute;top:-6px;right:-12px;background:#fff;color:var(--pink2);box-shadow:0 0 0 2px var(--pink)}
  .tabs .bag:active{transform:scale(.98)}
  .bag b{font-size:16px}.bag small{display:block;font-size:13px;opacity:.75;font-weight:400}
  .bag span:last-child{background:var(--pink);border-radius:16px;padding:12px 16px;font-weight:700;white-space:nowrap}
@@ -271,7 +302,7 @@ footer nav a{padding:10px 0}
  <a class="mark" href="#top" aria-label="La Petite Sweets home"><span class="script">La Petite</span><b>SWEETS</b></a>
  <span class="where" id="where" aria-live="polite"></span>
  <nav class="links" aria-label="Sections"><a href="#menu" data-sec="menu">Menu now</a><a href="#past" data-sec="past">Past menus</a><a href="#cart" data-sec="cart">The cart</a><a href="#cakes" data-sec="cakes">Custom cakes</a><a href="#visit" data-sec="visit">Visit</a></nav>
- <a class="btn" href="#menu">Preorder</a>
+ <button type="button" class="btn navcart" data-cart aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart<span class="cnt" id="cnt-nav" hidden></span></button>
 </header>
 
 <section class="hero" id="top">
@@ -301,10 +332,10 @@ footer nav a{padding:10px 0}
    <p class="now"><i></i>Available now</p>
    <h2 class="rv">On the menu now</h2>
    <div class="chips"><span class="chip p" id="wk-label"></span><span class="chip" id="wk-note"></span></div>
-   <p class="lead">Katie bakes a brand new lineup every week. Tap + or type how many you want, then send it as a preorder. She'll confirm and have it ready for you at the cart.</p>
+   <p class="lead">Katie bakes a brand new lineup every week. Tap + or type how many you want, then open your cart to send the order. She'll confirm and have it ready for you at the cart.</p>
    <ol class="how">
     <li><b>1</b><span>Pick your treats. Tap + or type a number for big orders.</span></li>
-    <li><b>2</b><span>Add your name and pickup day.</span></li>
+    <li><b>2</b><span>Open your cart and add your name and pickup day.</span></li>
     <li><b>3</b><span>Send it by email or Instagram DM. Katie confirms it.</span></li>
    </ol>
    <p class="follow">New menu drops every week on <a href="https://www.tiktok.com/@lapetitesweetspdx" target="_blank" rel="noopener">TikTok</a>, <a href="https://www.instagram.com/lapetitesweetspdx/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.facebook.com/profile.php?id=61592011254945" target="_blank" rel="noopener">Facebook</a>. Watch for holiday pop-ups too.</p>
@@ -315,23 +346,7 @@ footer nav a{padding:10px 0}
     <div id="cats"></div>
     <p class="slip-foot">Allergy notice: treats are made in a home kitchen and may contain or come into contact with wheat, eggs, milk, soy, nuts and peanuts.</p>
    </div>
-   <form class="order" id="order" novalidate>
-    <h3>Your preorder</h3>
-    <ul class="lines" id="lines"></ul>
-    <p class="empty" id="empty">Nothing yet. Tap + next to a flavor above.</p>
-    <div class="field"><label for="o-name">Your name</label><input id="o-name" autocomplete="name" placeholder="First and last name"></div>
-    <div class="field"><label for="o-contact">Phone or Instagram</label><input id="o-contact" autocomplete="tel" placeholder="So Katie can reach you"></div>
-    <div class="field"><span style="font-weight:700;font-size:15px">Pickup day</span><div class="days" id="days"></div></div>
-    <div class="field"><label for="o-notes">Notes</label><textarea id="o-notes" placeholder="Anything Katie should know"></textarea></div>
-    <div class="send">
-     <a class="btn" id="send-mail" href="mailto:lapetitesweetspdx@hotmail.com" target="_blank" rel="noopener">Send order by email</a>
-     <div class="row">
-      <a class="btn soft" id="send-dm" href="https://ig.me/m/lapetitesweetspdx" target="_blank" rel="noopener">Send on Instagram</a>
-      <button type="button" class="btn soft" id="copy">Copy order</button>
-     </div>
-    </div>
-    <p class="fine">Email: lapetitesweetspdx@hotmail.com. For Instagram, tap Send on Instagram and your order is copied, ready to paste into the DM.</p>
-   </form>
+   <button type="button" class="btn cartcta" data-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cta-t">View cart &amp; send order</span></button>
   </div>
  </div>
 </section>
@@ -422,12 +437,35 @@ footer nav a{padding:10px 0}
  <nav aria-label="Quick links">
   <a href="#menu" data-sec="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Menu</a>
   <a href="#past" data-sec="past"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Past</a>
-  <a href="#menu" class="go" data-to="order" data-sec="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Preorder</a>
+  <button type="button" class="go" data-cart aria-label="Open cart"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cnt" id="cnt-tab" hidden></span></span>Cart</button>
   <a href="#cakes" data-sec="cakes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20v-7h14v7M7 13V9h10v4M12 9V5"/></svg>Cakes</a>
   <a href="#visit" data-sec="visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Visit</a>
  </nav>
- <a class="bag" href="#order" id="bag"><span><b id="bag-n"></b><small>Preorder from this week's menu</small></span><span>Review</span></a>
 </div>
+
+<dialog class="cartbox" id="cartbox" aria-labelledby="cart-h">
+ <div class="cb-top"><h2 id="cart-h">Your cart</h2><span id="cb-sub"></span><button type="button" class="x" id="cb-x" aria-label="Close cart">&times;</button></div>
+ <div class="cb-body">
+  <form class="order" id="order" novalidate>
+   <ul class="lines" id="lines"></ul>
+   <div class="empty" id="empty"><p>Your cart is empty.</p><button type="button" class="btn soft" id="shop">Browse this week's menu</button></div>
+   <div id="checkout">
+   <div class="field"><label for="o-name">Your name</label><input id="o-name" autocomplete="name" placeholder="First and last name"></div>
+   <div class="field"><label for="o-contact">Phone or Instagram</label><input id="o-contact" autocomplete="tel" placeholder="So Katie can reach you"></div>
+   <div class="field"><span style="font-weight:700;font-size:15px">Pickup day</span><div class="days" id="days"></div></div>
+   <div class="field"><label for="o-notes">Notes</label><textarea id="o-notes" placeholder="Anything Katie should know"></textarea></div>
+   <div class="send">
+    <a class="btn" id="send-mail" href="mailto:lapetitesweetspdx@hotmail.com" target="_blank" rel="noopener">Send order by email</a>
+    <div class="row">
+     <a class="btn soft" id="send-dm" href="https://ig.me/m/lapetitesweetspdx" target="_blank" rel="noopener">Send on Instagram</a>
+     <button type="button" class="btn soft" id="copy">Copy order</button>
+    </div>
+   </div>
+   <p class="fine">Email: lapetitesweetspdx@hotmail.com. For Instagram, tap Send on Instagram and your order is copied, ready to paste into the DM.</p>
+   </div>
+  </form>
+ </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -464,17 +502,19 @@ const qty={};
 $('cats').innerHTML=WEEK.cats.map((c,ci)=>`<div class="cat" style="--c:${c.c}"><div class="cat-h"><h3>${esc(c.t)}</h3><em>$${c.p} each</em></div>${c.i.map(([n,d],ii)=>`<div class="item" data-k="${ci}-${ii}"><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div><div class="step"><button type="button" data-d="-1" aria-label="Remove one ${esc(n)}" disabled>&minus;</button><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="200" value="0" aria-label="How many ${esc(n)}"><button type="button" data-d="1" aria-label="Add one ${esc(n)}">+</button></div></div>`).join('')}</div>`).join('');
 $('days').innerHTML=WEEK.days.map((d,i)=>`<label><input type="radio" name="day" value="${esc(d)}"${i?'':' checked'}>${esc(d)}</label>`).join('');
 
-const items=()=>Object.entries(qty).filter(([,q])=>q>0).map(([k,q])=>{const [ci,ii]=k.split('-').map(Number),c=WEEK.cats[ci];return {n:c.i[ii][0],kind:single(c.t),q,p:c.p}});
+const items=()=>Object.entries(qty).filter(([,q])=>q>0).map(([k,q])=>{const [ci,ii]=k.split('-').map(Number),c=WEEK.cats[ci];return {k,n:c.i[ii][0],kind:single(c.t),q,p:c.p,c:c.c}});
 const money=n=>'$'+n;
 const text=()=>{const it=items(),tot=it.reduce((s,x)=>s+x.q*x.p,0);const day=(document.querySelector('input[name=day]:checked')||{}).value||'';
  return ['Hi Katie! I’d like to preorder from this week’s menu ('+WEEK.label+').','',...it.map(x=>`${x.q} × ${x.n} ${x.kind} (${money(x.q*x.p)})`),'',`Total: ${money(tot)}`,`Pickup: ${day}`,`Name: ${$('o-name').value.trim()}`,`Contact: ${$('o-contact').value.trim()}`,$('o-notes').value.trim()?`Notes: ${$('o-notes').value.trim()}`:'','','Thank you!'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n')};
 const render=()=>{
- const it=items(),n=it.reduce((s,x)=>s+x.q,0),tot=it.reduce((s,x)=>s+x.q*x.p,0);
- $('lines').innerHTML=it.length?it.map(x=>`<li><span>${x.q} × ${esc(x.n)}</span><span>${money(x.q*x.p)}</span></li>`).join('')+`<li class="tot"><span>Total</span><span>${money(tot)}</span></li>`:'';
- $('empty').hidden=!!it.length;
- $('tabs').classList.toggle('has',n>0);
- $('bag-n').textContent=`${n} item${n===1?'':'s'} · ${money(tot)}`;
- $('send-mail').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Preorder: '+WEEK.label)}&body=${encodeURIComponent(text())}`;
+ const it=items(),n=it.reduce((s,x)=>s+x.q,0),tot=it.reduce((s,x)=>s+x.q*x.p,0),L=$('lines');
+ if(L.contains(document.activeElement)){L.querySelectorAll('li[data-k]').forEach(li=>{const k=li.dataset.k;li.querySelector('.lt').textContent=money((qty[k]||0)*WEEK.cats[+k.split('-')[0]].p)});const t=L.querySelector('.tot span:last-child');if(t)t.textContent=money(tot)}
+ else L.innerHTML=it.length?it.map(x=>`<li data-k="${x.k}"><div><b>${esc(x.n)}</b><small>${esc(x.kind)} · ${money(x.p)} each</small></div><div class="step" style="--c:${x.c}"><button type="button" data-d="-1" aria-label="Remove one ${esc(x.n)}">&minus;</button><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="200" value="${x.q}" aria-label="How many ${esc(x.n)}"><button type="button" data-d="1" aria-label="Add one ${esc(x.n)}">+</button></div><span class="lt">${money(x.q*x.p)}</span></li>`).join('')+`<li class="tot"><span>Total</span><span>${money(tot)}</span></li>`:'';
+ $('empty').hidden=!!it.length;$('checkout').hidden=!it.length;
+ $('cb-sub').textContent=n?`${n} item${n===1?'':'s'} · ${money(tot)}`:'';
+ for(const id of ['cnt-nav','cnt-tab']){const c=$(id),was=c.textContent;c.hidden=!n;c.textContent=n;if(n&&String(n)!==was){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
+ $('cta-t').textContent=n?`View cart & send order (${n} item${n===1?'':'s'} · ${money(tot)})`:'View cart & send order';
+$('send-mail').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Preorder: '+WEEK.label)}&body=${encodeURIComponent(text())}`;
 };
 const setQ=(row,v,typing)=>{const k=row.dataset.k;qty[k]=Math.max(0,Math.min(200,Math.floor(Number(v))||0));const f=row.querySelector('input');if(!typing||f.value!=='')f.value=qty[k];row.querySelector('[data-d="-1"]').disabled=!qty[k];row.classList.toggle('has',qty[k]>0);render()};
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const row=b.closest('.item');setQ(row,(qty[row.dataset.k]||0)+Number(b.dataset.d))});
@@ -482,12 +522,24 @@ $('cats').addEventListener('input',e=>{if(e.target.matches('.step input'))setQ(e
 $('cats').addEventListener('focusin',e=>{if(e.target.matches('.step input'))e.target.select()});
 $('cats').addEventListener('focusout',e=>{if(e.target.matches('.step input'))setQ(e.target.closest('.item'),e.target.value)});
 $('cats').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.step input'))e.target.blur()});
-$('order').addEventListener('input',render);
+$('order').addEventListener('input',e=>{if(!e.target.closest('#lines'))render()});
+/* cart: steppers and typing stay in sync with the menu */
+const menuRow=k=>document.querySelector(`#cats .item[data-k="${k}"]`);
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const k=b.closest('li').dataset.k;setQ(menuRow(k),(qty[k]||0)+Number(b.dataset.d))});
+$('lines').addEventListener('input',e=>{if(e.target.matches('input'))setQ(menuRow(e.target.closest('li').dataset.k),e.target.value,true)});
+$('lines').addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
+$('lines').addEventListener('focusout',e=>{if(e.target.matches('input'))setTimeout(render)});
+$('lines').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur()}});
+const cb=$('cartbox');
+document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>{render();cb.showModal()}));
+$('cb-x').addEventListener('click',()=>cb.close());
+cb.addEventListener('click',e=>{if(e.target===cb)cb.close()});
+$('shop').addEventListener('click',()=>{cb.close();$('menu').scrollIntoView({behavior:'smooth'})});
 $('order').addEventListener('submit',e=>e.preventDefault());
 
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const toast=m=>{const t=$('toast'),box=$('cartbox');(box.open?box:document.body).appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const copy=async(s,msg)=>{try{await navigator.clipboard.writeText(s);toast(msg);return true}catch(_){const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?msg:'Couldn’t copy. Email: '+EMAIL);return ok}};
-const check=()=>{if(!items().length){toast('Add at least one treat first');$('cats').scrollIntoView({behavior:'smooth',block:'start'});return false}return true};
+const check=()=>{if(!items().length){toast('Your cart is empty. Add treats from the menu first.');return false}return true};
 $('copy').addEventListener('click',()=>{if(check())copy(text(),'Order copied. Paste it into an email or DM.')});
 $('send-dm').addEventListener('click',e=>{if(!check()){e.preventDefault();return}copy(text(),'Order copied. Paste it into the DM.')});
 $('send-mail').addEventListener('click',e=>{if(!check()){e.preventDefault();return}copy(text(),'Opening email. Your order is also copied, just in case.')});
@@ -559,9 +611,8 @@ const SEC={menu:'Menu now',order:'Your preorder',past:'Past menus',cart:'How the
 const secLinks=[...document.querySelectorAll('[data-sec]')];let curSec=null;
 const spy=()=>{const y=innerHeight*.45;let c='';
  for(const id of ['menu','past','cart','cakes','visit']){const r=$(id).getBoundingClientRect();if(r.top<=y&&r.bottom>y)c=id}
- if(c==='menu'){const r=$('order').getBoundingClientRect();if(r.top<=y&&r.bottom>0)c='order'}
  if(c===curSec)return;curSec=c;
- secLinks.forEach(a=>a.classList.toggle('on',a.dataset.sec===c||(c==='order'&&a.dataset.sec==='menu'&&a.closest('.links'))));
+ secLinks.forEach(a=>a.classList.toggle('on',a.dataset.sec===c||false));
  const w=$('where');w.classList.toggle('on',!!c);if(c)w.textContent=SEC[c]};
 addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});addEventListener('resize',spy);spy();
 
