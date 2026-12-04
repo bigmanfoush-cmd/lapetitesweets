@@ -140,6 +140,12 @@ p{margin:0 0 1em}
 .empty p{color:var(--soft);margin-bottom:14px}
 #checkout{border-top:0}
 #checkout[hidden]{display:none}
+.done{text-align:center;padding:36px 0 10px}
+.done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#e4f6ea;color:#1d7a43;display:grid;place-content:center;font-size:32px;font-weight:700}
+.done h3{font-size:30px;margin-bottom:8px}
+.done p{color:var(--soft);max-width:26em;margin:0 auto 18px}
+.field input.bad{border-color:var(--pink);background:#fff5f8}
+.fine a{color:var(--pink2);font-weight:700}
 /* order panel */
 .order{margin-top:22px;padding:clamp(18px,3vw,28px);border-radius:24px;background:var(--blush)}
 .order h3{font-size:26px;margin-bottom:4px}
@@ -447,21 +453,23 @@ footer nav a{padding:10px 0}
  <div class="cb-top"><h2 id="cart-h">Your cart</h2><span id="cb-sub"></span><button type="button" class="x" id="cb-x" aria-label="Close cart">&times;</button></div>
  <div class="cb-body">
   <form class="order" id="order" novalidate>
-   <ul class="lines" id="lines"></ul>
+   <div class="done" id="done" hidden><div class="ok">&#10003;</div><h3>Order sent!</h3><p id="done-t"></p><button type="button" class="btn soft" id="done-x">Back to the site</button></div>
+    <ul class="lines" id="lines"></ul>
    <div class="empty" id="empty"><p>Your cart is empty.</p><button type="button" class="btn soft" id="shop">Browse this week's menu</button></div>
    <div id="checkout">
    <div class="field"><label for="o-name">Your name</label><input id="o-name" autocomplete="name" placeholder="First and last name"></div>
-   <div class="field"><label for="o-contact">Phone or Instagram</label><input id="o-contact" autocomplete="tel" placeholder="So Katie can reach you"></div>
+   <div class="field"><label for="o-contact">Phone, Instagram or email</label><input id="o-contact" autocomplete="tel" placeholder="So Katie can confirm your order"></div>
    <div class="field"><span style="font-weight:700;font-size:15px">Pickup day</span><div class="days" id="days"></div></div>
    <div class="field"><label for="o-notes">Notes</label><textarea id="o-notes" placeholder="Anything Katie should know"></textarea></div>
    <div class="send">
-    <a class="btn" id="send-mail" href="mailto:lapetitesweetspdx@hotmail.com" target="_blank" rel="noopener">Send order by email</a>
+    <input type="text" name="_honey" id="o-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button type="submit" class="btn" id="send">Send order to Katie</button>
     <div class="row">
      <a class="btn soft" id="send-dm" href="https://ig.me/m/lapetitesweetspdx" target="_blank" rel="noopener">Send on Instagram</a>
      <button type="button" class="btn soft" id="copy">Copy order</button>
     </div>
    </div>
-   <p class="fine">Email: lapetitesweetspdx@hotmail.com. For Instagram, tap Send on Instagram and your order is copied, ready to paste into the DM.</p>
+   <p class="fine">Send order goes straight to Katie's email, and she'll confirm by text, DM or email. Prefer Instagram? Tap Send on Instagram and your order is copied, ready to paste. Or <a id="send-mail" href="mailto:lapetitesweetspdx@hotmail.com" target="_blank" rel="noopener">email it yourself</a>.</p>
    </div>
   </form>
  </div>
@@ -480,7 +488,7 @@ footer nav a{padding:10px 0}
   {t:'Cake pops',p:3,c:'var(--teal)',i:[['Little Debbie Christmas Tree','']]},
   {t:'Cookies',p:2,c:'var(--plum)',i:[['Christmas Monster Cookies',''],['Grinch Cookies','']]}]};/*WEEK-END*/
 /*PAST-START*/const PAST=[{"id":"7710344720546925837","sat":"2026-11-21","label":"","img":"img/menus/7710344720546925837.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Cookies & Cream",""],["Lemon Cream Cheese",""],["Butterfinger",""],["White Chocolate Raspberry",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Apple Cider Caramel",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Sugar Cookie",""],["White Chocolate Coconut",""]]}]},{"id":"7706726304514706701","sat":"2026-11-14","label":"","img":"img/menus/7706726304514706701.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Peanut Butter Cake","with chocolate buttercream"],["Vanilla Bean Cake","with vanilla bean buttercream"],["Carrot Cake","with cream cheese buttercream"],["Maple Cinnamon Cake","with maple cinnamon buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Biscoff",""],["Honey Bun",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Brown Butter Chocolate Chip",""],["Oatmeal Cranberry White Chocolate",""]]}]},{"id":"7705081269608090894","sat":"2026-11-07","label":"","img":"img/menus/7705081269608090894.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Banana","with cream cheese frosting"],["Spiced Pumpkin","with biscoff buttercream"],["Yellow Cake","with whipped chocolate ganache"],["S'mores Cake","with graham cracker buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Lemon Cheesecake",""],["Cookie Dough",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Churro Cookie",""],["Monster Cookie",""]]}]},{"id":"7702189912132455693","sat":"2026-10-31","label":"Halloween menu","img":"img/menus/7702189912132455693.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Mummy Chocolate Cake","with vanilla buttercream"],["Halloween Dot Cakes","vanilla cake with vanilla buttercream"],["Bloody Red Velvet","red velvet cake with cream cheese frosting"],["Mint Monster","mint chocolate cake with mint cream buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Halloween Critter Cookies",""],["S'mores","stuffed with homemade marshmallow fluff"]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Pumpkin Cream Cheese",""],["Snickerdoodles",""]]}]},{"id":"7699901220458220830","sat":"2026-10-24","label":"","img":"img/menus/7699901220458220830.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Cookies & Cream","with oreo cream buttercream"],["Banana Cake","with cream cheese frosting"],["Pumpkin Spice Latte","with white chocolate mocha buttercream"],["Chocolate Fudge","with a fudge frosting"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Butterbeer",""],["Snickers",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Halloween Sugar",""],["Chocolate Chip",""]]}]},{"id":"7697393384574569759","sat":"2026-10-17","label":"","img":"img/menus/7697393384574569759.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Spice Cake","with cream cheese buttercream"],["Mocha Cake","with espresso buttercream"],["Sweet Potato Cake","with pecan pie filling & brown butter maple buttercream"],["Vanilla Dot Cake","with vanilla buttercream"]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Vanilla Mummies",""],["German Chocolate",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Monster",""],["Pumpkin Cream Cheese",""]]}]},{"id":"7694503617428016397","sat":"2026-10-10","label":"Fall menu","img":"img/menus/7694503617428016397.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Cinnamon Roll",""],["Halloween Funfetti",""],["Biscoff",""],["Dirt Cake",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Pumpkin Cheesecake",""],["Cinnamon Toast Crunch",""],["Nutella Hazelnut",""],["Butter Pecan",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Spiced Chai Sugar Cookie",""],["White Chocolate Coconut",""]]}]},{"id":"7691739522522025230","sat":"2026-10-03","label":"Fall menu","img":"img/menus/7691739522522025230.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Pumpkin",""],["Spiced Vanilla Chai",""],["Chocolate Caramel Pecan",""],["Butterfinger",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Cosmic Brownie",""],["Maple Doughnut",""],["Caramel Apple Cider",""],["Halloween Funfetti",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip",""],["Snickerdoodle",""],["Oatmeal Raisin",""]]}]},{"id":"7681382803010768141","sat":"2026-09-05","label":"","img":"img/menus/7681382803010768141.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Chocolate Hazelnut",""],["Cookies & Cream",""],["Tom Cruise Coconut",""],["Yellow Cake With Chocolate Ganache",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Birthday Confetti Crunch",""],["Heath Toffee Crunch",""],["Lemon Cheesecake",""],["Snickers",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip",""],["Pink Sugar Cookie",""],["White Chocolate Coconut",""]]}]},{"id":"7676646127336312077","sat":"2026-08-22","label":"","img":"img/menus/7676646127336312077.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Banana",""],["Red Velvet",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["French Vanilla",""],["Reese's Peanut Butter Cup",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Snickerdoodle",""],["White Chocolate Coconut",""]]}]},{"id":"7670947991158557965","sat":"2026-08-08","label":"","img":"img/menus/7670947991158557965.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Biscoff",""],["Rocky Road",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Orange Creamsicle",""],["Cookies & Cream",""],["Birthday Cake",""],["Chocolate Covered Strawberry",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Lemon Sugar Cookie",""]]}]},{"id":"7668711463644630286","sat":"2026-08-01","label":"","img":"img/menus/7668711463644630286.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Vanilla Funfetti",""],["Matilda's Fudge Chocolate Cake",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Snickers",""],["Fruity Pebbles",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip",""],["Snickerdoodle",""]]}]},{"id":"7663879409715219726","sat":"2026-07-18","label":"","img":"img/menus/7663879409715219726.jpg","cats":[{"t":"Cake cups","p":4,"k":"cup","i":[["Dot Cake",""],["Chocolate Truffle",""]]},{"t":"Cake pops","p":3,"k":"pop","i":[["Birthday Cake",""],["Cosmic Brownie",""],["Strawberry Shortcake",""]]},{"t":"Cookies","p":2,"k":"cookie","i":[["Chocolate Chip Cookie",""]]}]}];/*PAST-END*/
-const EMAIL='lapetitesweetspdx@hotmail.com',IG='https://ig.me/m/lapetitesweetspdx';
+const FORM='https://formsubmit.co/ajax/lapetitesweetspdx@hotmail.com';const EMAIL='lapetitesweetspdx@hotmail.com',IG='https://ig.me/m/lapetitesweetspdx';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -531,11 +539,35 @@ $('lines').addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.
 $('lines').addEventListener('focusout',e=>{if(e.target.matches('input'))setTimeout(render)});
 $('lines').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur()}});
 const cb=$('cartbox');
-document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>{render();cb.showModal()}));
+document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>{$('done').hidden=true;render();cb.showModal()}));
 $('cb-x').addEventListener('click',()=>cb.close());
 cb.addEventListener('click',e=>{if(e.target===cb)cb.close()});
 $('shop').addEventListener('click',()=>{cb.close();$('menu').scrollIntoView({behavior:'smooth'})});
-$('order').addEventListener('submit',e=>e.preventDefault());
+$('order').addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const nm=$('o-name'),ct=$('o-contact');let bad=null;
+ for(const f of [ct,nm]){f.classList.toggle('bad',!f.value.trim());if(!f.value.trim())bad=f}
+ if(bad){toast(bad===nm?'Add your name so Katie knows whose order it is':'Add a phone, Instagram or email so Katie can confirm');bad.focus();return}
+ if($('o-honey').value)return;
+ const it=items(),tot=it.reduce((s,x)=>s+x.q*x.p,0),day=(document.querySelector('input[name=day]:checked')||{}).value||'';
+ const c=ct.value.trim(),mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)?c:'';
+ const btn=$('send');btn.disabled=true;btn.textContent='Sending…';
+ const body={_subject:`New preorder from ${nm.value.trim()}: ${WEEK.label}, pickup ${day}`,_template:'box',_captcha:'false',
+  Name:nm.value.trim(),Contact:c,'Pickup day':day,Order:it.map(x=>`${x.q} × ${x.n} ${x.kind} (${money(x.q*x.p)})`).join('\n'),Total:money(tot),Notes:$('o-notes').value.trim()||'None',Menu:WEEK.label};
+ if(mail)body._replyto=mail;
+ try{
+  const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+  $('done-t').textContent=`Katie got your order for ${day}. She'll reach out at ${c} to confirm.`;
+  for(const k in qty)delete qty[k];
+  document.querySelectorAll('#cats .item').forEach(row=>{row.querySelector('input').value=0;row.querySelector('[data-d="-1"]').disabled=true;row.classList.remove('has')});
+  $('o-notes').value='';render();$('empty').hidden=true;$('done').hidden=false;
+ }catch(err){copy(text(),'Couldn’t send just now. Your order is copied, opening email instead.');setTimeout(()=>{location.href=$('send-mail').href},900)}
+ finally{btn.disabled=false;btn.textContent='Send order to Katie'}
+});
+$('done-x').addEventListener('click',()=>{$('cartbox').close();$('done').hidden=true;render()});
+['o-name','o-contact'].forEach(id=>$(id).addEventListener('input',e=>e.target.classList.remove('bad')));
 
 const toast=m=>{const t=$('toast'),box=$('cartbox');(box.open?box:document.body).appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const copy=async(s,msg)=>{try{await navigator.clipboard.writeText(s);toast(msg);return true}catch(_){const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?msg:'Couldn’t copy. Email: '+EMAIL);return ok}};
