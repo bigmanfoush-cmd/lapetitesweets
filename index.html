@@ -98,7 +98,10 @@ p{margin:0 0 1em}
 .step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;background:#fff}
 .step button{width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--c);border-radius:50%}
 .step button:disabled{color:#d9cdd2;cursor:default}
-.step output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.step input{width:44px;height:40px;border:0;border-radius:10px;background:transparent;text-align:center;font:inherit;font-weight:700;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield;padding:0}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:none;background:var(--blush)}
+.step:focus-within{border-color:var(--c)}
 .item.has .step{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
 .slip-foot{margin-top:10px;padding-top:16px;border-top:2px dashed var(--line);font-size:14px;color:var(--soft)}
 
@@ -286,9 +289,9 @@ footer nav a{padding:10px 0}
    <p class="now"><i></i>Available now</p>
    <h2 class="rv">On the menu now</h2>
    <div class="chips"><span class="chip p" id="wk-label"></span><span class="chip" id="wk-note"></span></div>
-   <p class="lead">Katie bakes a brand new lineup every week. Tap + on anything you want and send it as a preorder. She'll confirm and have it ready for you at the cart.</p>
+   <p class="lead">Katie bakes a brand new lineup every week. Tap + or type how many you want, then send it as a preorder. She'll confirm and have it ready for you at the cart.</p>
    <ol class="how">
-    <li><b>1</b><span>Pick your treats from this week's flavors.</span></li>
+    <li><b>1</b><span>Pick your treats. Tap + or type a number for big orders.</span></li>
     <li><b>2</b><span>Add your name and pickup day.</span></li>
     <li><b>3</b><span>Send it by email or Instagram DM. Katie confirms it.</span></li>
    </ol>
@@ -446,7 +449,7 @@ $('wk-label').textContent=WEEK.label;
 $('wk-note').textContent=sp?sp.note:'Open Saturday & Sunday, 10am to 5pm';
 $('wk-dates').textContent=`Weekend of ${md(sat)}`;
 const qty={};
-$('cats').innerHTML=WEEK.cats.map((c,ci)=>`<div class="cat" style="--c:${c.c}"><div class="cat-h"><h3>${esc(c.t)}</h3><em>$${c.p} each</em></div>${c.i.map(([n,d],ii)=>`<div class="item" data-k="${ci}-${ii}"><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div><div class="step"><button type="button" data-d="-1" aria-label="Remove one ${esc(n)}" disabled>&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one ${esc(n)}">+</button></div></div>`).join('')}</div>`).join('');
+$('cats').innerHTML=WEEK.cats.map((c,ci)=>`<div class="cat" style="--c:${c.c}"><div class="cat-h"><h3>${esc(c.t)}</h3><em>$${c.p} each</em></div>${c.i.map(([n,d],ii)=>`<div class="item" data-k="${ci}-${ii}"><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div><div class="step"><button type="button" data-d="-1" aria-label="Remove one ${esc(n)}" disabled>&minus;</button><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="200" value="0" aria-label="How many ${esc(n)}"><button type="button" data-d="1" aria-label="Add one ${esc(n)}">+</button></div></div>`).join('')}</div>`).join('');
 $('days').innerHTML=WEEK.days.map((d,i)=>`<label><input type="radio" name="day" value="${esc(d)}"${i?'':' checked'}>${esc(d)}</label>`).join('');
 
 const items=()=>Object.entries(qty).filter(([,q])=>q>0).map(([k,q])=>{const [ci,ii]=k.split('-').map(Number),c=WEEK.cats[ci];return {n:c.i[ii][0],kind:single(c.t),q,p:c.p}});
@@ -461,7 +464,12 @@ const render=()=>{
  $('bag-n').textContent=`${n} item${n===1?'':'s'} · ${money(tot)}`;
  $('send-mail').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Preorder: '+WEEK.label)}&body=${encodeURIComponent(text())}`;
 };
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const row=b.closest('.item'),k=row.dataset.k;qty[k]=Math.max(0,Math.min(48,(qty[k]||0)+Number(b.dataset.d)));row.querySelector('output').textContent=qty[k];row.querySelector('[data-d="-1"]').disabled=!qty[k];row.classList.toggle('has',qty[k]>0);render()});
+const setQ=(row,v,typing)=>{const k=row.dataset.k;qty[k]=Math.max(0,Math.min(200,Math.floor(Number(v))||0));const f=row.querySelector('input');if(!typing||f.value!=='')f.value=qty[k];row.querySelector('[data-d="-1"]').disabled=!qty[k];row.classList.toggle('has',qty[k]>0);render()};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const row=b.closest('.item');setQ(row,(qty[row.dataset.k]||0)+Number(b.dataset.d))});
+$('cats').addEventListener('input',e=>{if(e.target.matches('.step input'))setQ(e.target.closest('.item'),e.target.value,true)});
+$('cats').addEventListener('focusin',e=>{if(e.target.matches('.step input'))e.target.select()});
+$('cats').addEventListener('focusout',e=>{if(e.target.matches('.step input'))setQ(e.target.closest('.item'),e.target.value)});
+$('cats').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.step input'))e.target.blur()});
 $('order').addEventListener('input',render);
 $('order').addEventListener('submit',e=>e.preventDefault());
 
