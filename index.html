@@ -483,6 +483,7 @@ footer nav a{padding:10px 0}
 /*SALE-START*/const SALE=null;/*SALE-END*/
 /*WEEK-START*/const WEEK={
  label:'Christmas menu',
+ for:'2026-12-19',
  /* written by auto/menu_watch.py on 2026-12-23 */
  special:{sat:'2026-12-26',note:'Last week\'s flavors. New menu coming soon',days:["sat", "sun"]},
  cats:[
@@ -507,7 +508,7 @@ const dayList=(sp?sp.days:['sat','sun']).map(k=>k==='sat'?sat:sun).filter(d=>d>=
 WEEK.days=(dayList.length?dayList:[sun]).map(d=>`${wd(d)}, ${md(d)}`);
 if(SALE&&SALE.date>=ymd(now)){$('sale').textContent=SALE.text;$('sale').hidden=false}
 $('wk-label').textContent=WEEK.label;
-$('wk-note').textContent=sp?sp.note:'Open Saturday & Sunday, 10am to 5pm';
+$('wk-note').textContent=sp?sp.note:WEEK.for&&WEEK.for<ymd(sat)?'Last posted flavors. New menu coming soon':'Open Saturday & Sunday, 10am to 5pm';
 $('wk-dates').textContent=`Weekend of ${md(sat)}`;
 const qty={};
 $('cats').innerHTML=WEEK.cats.map((c,ci)=>`<div class="cat" style="--c:${c.c}"><div class="cat-h"><h3>${esc(c.t)}</h3><em>$${c.p} each</em></div>${c.i.map(([n,d],ii)=>`<div class="item" data-k="${ci}-${ii}"><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div><div class="step"><button type="button" data-d="-1" aria-label="Remove one ${esc(n)}" disabled>&minus;</button><input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="200" value="0" aria-label="How many ${esc(n)}"><button type="button" data-d="1" aria-label="Add one ${esc(n)}">+</button></div></div>`).join('')}</div>`).join('');
